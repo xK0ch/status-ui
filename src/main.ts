@@ -1,6 +1,6 @@
 import { connectStatus, type ConnectionState, type ServerStatus } from './api';
 
-const grid = document.querySelector<HTMLElement>('#servers')!;
+const serverList = document.querySelector<HTMLElement>('#servers')!;
 const conn = document.querySelector<HTMLElement>('#conn')!;
 const connLabel = document.querySelector<HTMLElement>('#conn-label')!;
 const favicon = document.querySelector<HTMLLinkElement>('#favicon')!;
@@ -38,7 +38,7 @@ connectStatus(
 window.setInterval(refreshRelativeTimestamps, 1000);
 
 function refreshRelativeTimestamps(): void {
-  for (const label of grid.querySelectorAll<HTMLElement>('[data-checked]')) {
+  for (const label of serverList.querySelectorAll<HTMLElement>('[data-checked]')) {
     label.textContent = formatAgo(label.dataset.checked!);
   }
 }
@@ -50,10 +50,34 @@ function updateFavicon(servers: ServerStatus[]): void {
 
 function render(servers: ServerStatus[]): void {
   if (servers.length === 0) {
-    grid.replaceChildren(element('p', 'empty', 'No servers configured.'));
+    serverList.replaceChildren(element('p', 'empty', 'No servers configured.'));
     return;
   }
-  grid.replaceChildren(...servers.map(renderCard));
+  const running = servers.filter((server) => server.online);
+  const downBeforeIdle = servers
+    .filter((server) => !server.online)
+    .sort((a, b) => Number(b.expectedOnline) - Number(a.expectedOnline));
+  serverList.replaceChildren(
+    ...[
+      renderGroup('online', 'Online', running),
+      renderGroup('offline', 'Offline', downBeforeIdle),
+    ].filter((group) => group !== null),
+  );
+}
+
+function renderGroup(id: string, title: string, servers: ServerStatus[]): HTMLElement | null {
+  if (servers.length === 0) return null;
+
+  const heading = element('h2', 'group-title', title);
+  heading.append(element('span', 'group-count', String(servers.length)));
+
+  const cards = element('div', 'server-grid');
+  cards.append(...servers.map(renderCard));
+
+  const group = element('section', 'server-group');
+  group.dataset.group = id;
+  group.append(heading, cards);
+  return group;
 }
 
 function renderCard(server: ServerStatus): HTMLElement {
