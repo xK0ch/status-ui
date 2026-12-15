@@ -4,32 +4,28 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Server Status | Fynn Koch</title>
-  <link rel="icon" id="favicon" type="image/x-icon" href="/favicon-online.ico" />
+  <link rel="icon" id="favicon" type="image/x-icon" href="/favicon.ico" />
   <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
 
 <main>
 
-  <!-- HEADER -->
   <header class="status-header">
     <a class="back-link" href="https://fynn-koch.de">
-      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> fynn-koch.de
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow-left" /></svg> fynn-koch.de
     </a>
     <h1>Server Status</h1>
     <p class="tagline">Live status of Fynn Koch's servers.</p>
-    <div class="status-bar">
-      <span class="conn" id="conn" data-state="connecting">
-        <span class="conn-dot" aria-hidden="true"></span>
-        <span class="conn-label" id="conn-label">Connecting&hellip;</span>
-      </span>
-    </div>
+    <span class="conn" id="conn" data-state="connecting">
+      <span class="conn-dot" aria-hidden="true"></span>
+      <span class="conn-label" id="conn-label">Connecting&hellip;</span>
+    </span>
   </header>
 
-  <!-- SERVER GRID -->
   <section class="section">
-    <div class="projects" id="servers" aria-live="polite">
-      <p class="empty" id="empty">Loading server status&hellip;</p>
+    <div class="server-grid" id="servers" aria-live="polite">
+      <p class="empty">Loading server status&hellip;</p>
     </div>
   </section>
 
